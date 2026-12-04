@@ -12,6 +12,8 @@ Skills e Projetos do Claude usados pela Secretaria da 2ª VT de São Luís.
 | `conhecimento/` | Despachos e Decisões na fase de Conhecimento | `diretrizes conhecimento.MD` |
 | `assistente-calculista/` | Assistente Calculista | `MODELO CALCULO EXTERNO.PJC`, `MODELO GERADOR PJC.PJC` |
 
+**Assistentes com conta própria do Claude:** para montar o Projeto de Execução, siga [`projetos/execucao/COMO-INSTALAR.md`](projetos/execucao/COMO-INSTALAR.md).
+
 Cada pasta tem um `INSTRUCOES.md` com o texto das instruções do Projeto. Para recriar um Projeto: crie um Projeto no Claude, cole o conteúdo de `INSTRUCOES.md` (sem a seção "Arquivos do Projeto") nas instruções e envie os arquivos de conhecimento da pasta.
 
 ## Skills (`skills/`)
@@ -29,4 +31,4 @@ Cada pasta tem um `INSTRUCOES.md` com o texto das instruções do Projeto. Para 
 | `analista-de-embargos-e-impugnacoes-execucao` | Minutas de decisão em embargos à execução e impugnações |
 | `skill-planner` | Mentor para planejar e criar novas skills |
 
-Para instalar uma skill no Claude: compacte a pasta da skill em .zip e envie na área de Skills das configurações do Claude.
+Para instalar uma skill no Claude: compacte a pasta da skill em .zip e envie em Customize > Skills. As skills do Projeto de Execução já estão compactadas em `pacotes/execucao/`. Ao alterar o `SKILL.md` de uma delas, gere o .zip de novo.
