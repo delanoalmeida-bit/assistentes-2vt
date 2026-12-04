@@ -77,7 +77,7 @@ Exemplo 1, verbas calculadas (Exemplo 10):
  "fgts": {"destino": "PAGAR", "multa": "QUARENTA_POR_CENTO", "incidencia": "SOBRE_O_TOTAL_DEVIDO", "excluir_aviso_da_multa": false, "inicio": "16/10/2020", "fim": "10/10/2024"},
  "inss": {"devidos": ["16/10/2020", "10/10/2024"], "pagos": ["18/11/2019", "10/10/2024"], "empresa": 20, "sat": 3},
  "correcao": {"indice": "IPCAE", "outro_indice": "IPCA", "outro_a_partir": "30/08/2024", "juros_pre_judicial": true, "juros": "SEM_JUROS", "combinacoes_juros": [["TAXA_LEGAL", "30/08/2024"]], "combinacoes_indice": [["IPCA", "30/08/2024"]]},
- "honorarios": [{"credor": "CHRISTIAN SILVA DE BRITO", "doc": "05664484322", "aliquota": 15, "base": "BRUTO_MENOS_CONTRIBUICAO_SOCIAL", "devedor": "RECLAMADO"}],
+ "honorarios": [{"credor": "ADVOGADO DO RECLAMANTE", "doc": "12345678909", "aliquota": 15, "base": "BRUTO_MENOS_CONTRIBUICAO_SOCIAL", "devedor": "RECLAMADO"}],
  "custas": {"reclamado_conhecimento": "CALCULADA_2_POR_CENTO"},
  "seguro_desemprego": false
 }
@@ -101,7 +101,7 @@ Exemplo 2, verbas informadas, férias com dedução, FGTS a depositar com multa 
  "multas": [{"descricao": "INDENIZAÇÃO POR DANO MORAL", "valor": 10000.0, "vencimento": "09/04/2026", "juros_a_partir": "09/04/2026"}],
  "fgts": {"destino": "DEPOSITAR", "multa": "QUARENTA_POR_CENTO", "multa_informada": 940.98, "incidencia": "SOBRE_O_TOTAL_DEVIDO", "excluir_aviso_da_multa": false, "inicio": "15/07/2024", "fim": "19/03/2026"},
  "inss": {"devidos": ["15/07/2024", "19/03/2026"], "pagos": ["15/07/2024", "19/03/2026"], "empresa": 20, "sat": 3},
- "honorarios": [{"credor": "ADRIANA FABIOLA MARTINS SOUSA DE JESUS", "doc": "64546888104", "aliquota": 11.5, "base": "BRUTO", "devedor": "RECLAMADO"}],
+ "honorarios": [{"credor": "ADVOGADA DO RECLAMANTE", "doc": "12345678909", "aliquota": 11.5, "base": "BRUTO", "devedor": "RECLAMADO"}],
  "custas": {"reclamado_conhecimento": "NAO_SE_APLICA"}
 }
 ```
