@@ -12,14 +12,15 @@ O Projeto e as skills não se compartilham entre contas individuais: cada pessoa
 | `pacotes/execucao/minutador-de-idpj-e-redirecionamento-execucao.zip` | Skill de IDPJ e redirecionamento |
 | `pacotes/execucao/analista-de-embargos-e-impugnacoes-execucao.zip` | Skill de embargos e impugnações |
 | `pacotes/execucao/minutador-de-incidentes-de-execucao.zip` | Skill de penhora, bloqueios e pesquisa patrimonial |
+| `pacotes/execucao/prescricao-intercorrente-2vt.zip` | Skill de prescrição intercorrente (Tema 39 do TST): diagnóstico da fase, Modelos A, B e C e lançamento no GIGS |
 
 ## Passo 1 — Ative a execução de código
 As skills só funcionam com a execução de código ligada. No Claude, abra **Settings > Capabilities** e ative **Code execution and file creation**.
 
-## Passo 2 — Instale as três skills
-1. Baixe os três arquivos `.zip` da pasta `pacotes/execucao/`. Não descompacte.
+## Passo 2 — Instale as quatro skills
+1. Baixe os quatro arquivos `.zip` da pasta `pacotes/execucao/`. Não descompacte.
 2. No Claude, abra **Customize > Skills** e envie cada `.zip`.
-3. Confira se as três aparecem ativadas na lista.
+3. Confira se as quatro aparecem ativadas na lista.
 
 ## Passo 3 — Crie o Projeto
 1. No Claude, abra **Projects** e crie um projeto novo com o nome **Despachos e Decisões em Execução Trabalhista**.
@@ -30,6 +31,8 @@ As skills só funcionam com a execução de código ligada. No Claude, abra **Se
 Abra uma conversa dentro do Projeto e informe o número do processo, ou anexe as peças.
 
 **Sobre o conector do PJe.** As instruções (Seção 3) supõem o conector "PJe TRT-16 (somente leitura)", que roda no computador de quem o instalou, com o login próprio no PJe. Ele não acompanha este pacote. Sem o conector, anexe à conversa, em PDF, as peças relevantes (última decisão, petições pendentes, certidões e resultados de SISBAJUD, RENAJUD etc.). O Claude aplica a mesma triagem e a mesma estrutura de minuta.
+
+**Sobre a skill de prescrição intercorrente.** Ela menciona um Google Doc interno da vara com o fluxo completo. Se você não tiver acesso a ele, a skill funciona sozinha: os Modelos A, B e C e as regras do Juízo estão no próprio arquivo.
 
 ## Atualizações
 Quando o Diretor de Secretaria avisar que as instruções, as diretrizes ou as skills mudaram:

@@ -24,7 +24,7 @@ Se esta skill for usada dentro do Projeto "Despachos e Decisões em Execução T
 
 **SISBAJUD infrutífero**
 - Se ainda não houve, considere a reiteração programada (modalidade "teimosinha") ou as demais medidas típicas (RENAJUD, INFOJUD, SNIPER, CNIB).
-- Esgotadas as medidas, intime-se o exequente para, em 10 dias, indicar meios efetivos para o prosseguimento da execução. Se não houver indicação útil, encaminhe ao fluxo da prescrição intercorrente (art. 11-A da CLT). Se a skill `prescricao-intercorrente-2vt` estiver instalada, use-a para essa etapa.
+- Esgotadas as medidas, o ato cabível é o despacho cominatório da prescrição intercorrente: use o Modelo A da skill `prescricao-intercorrente-2vt`. Se ela não estiver instalada, o despacho deve ser específico, cominatório e contextualizado, com intimação do advogado **e** intimação pessoal do exequente e advertência expressa de que o descumprimento inicia o prazo de 2 anos (art. 11-A da CLT; Tema 39 do TST). Intimação genérica ("indique meios", "requeira o que entender de direito") não inicia o prazo.
 
 **RENAJUD positivo**
 - A restrição no RENAJUD não é penhora. Determine a inserção de restrição de **transferência**. Restrição de circulação só com pedido fundamentado e decisão expressa.

@@ -29,6 +29,7 @@ Cada pasta tem um `INSTRUCOES.md` com o texto das instruções do Projeto. Para 
 | `minutador-de-idpj-e-redirecionamento-execucao` | Minutas de IDPJ e inclusão de sócios |
 | `minutador-de-incidentes-de-execucao` | Minutas sobre pedidos de execução, penhora e bloqueios |
 | `analista-de-embargos-e-impugnacoes-execucao` | Minutas de decisão em embargos à execução e impugnações |
+| `prescricao-intercorrente-2vt` | Prescrição intercorrente (Tema 39 do TST): fase, Modelos A, B e C e GIGS |
 | `skill-planner` | Mentor para planejar e criar novas skills |
 
 Para instalar uma skill no Claude: compacte a pasta da skill em .zip e envie em Customize > Skills. As skills do Projeto de Execução já estão compactadas em `pacotes/execucao/`. Ao alterar o `SKILL.md` de uma delas, gere o .zip de novo.
