@@ -1,11 +1,12 @@
 """Gerador de arquivo .PJC (PJe-Calc 2.16) a partir de um modelo exportado + ficha JSON.
 
-Uso: python3 gerar_pjc.py MODELO.PJC FICHA.json PROCESSO_SRC.PJC SAIDA.PJC
+Uso: python3 gerar_pjc.py MODELO.PJC FICHA.json PROCESSO SAIDA.PJC
 
 - MODELO: cálculo exportado que fornece os protótipos dos elementos (estrutura).
 - FICHA: dados do caso (todos os valores vêm daqui).
-- PROCESSO_SRC: PJC exportado do cálculo criado no PJe-Calc via "Obter do PJe"; dele só se
-  copia o bloco <processo> (identificação do processo, partes e advogados).
+- PROCESSO: processo.json com os dados do conector PJe (v12; formato em processo_pje.py), ou,
+  como alternativa, o PJC do cálculo criado via "Obter do PJe", de que só se copia o bloco
+  <processo> (identificação do processo, partes e advogados) e o usuarioCriador.
 """
 import sys, copy, json, datetime, calendar
 from decimal import Decimal, ROUND_HALF_UP
@@ -13,6 +14,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.')
 import pjcio
 import calendario
+import processo_pje
 
 # ---------------------------------------------------------------- utilidades
 def ms(data):
@@ -109,6 +111,12 @@ def validar_ficha(F):
     """Barra erros que o PJe-Calc só acusa na importação ou na liquidação (ver references/licoes_e_casos.md)."""
     C = F['contrato']; erros = []
     adm, dem = dt(C['admissao']), dt(C['demissao'])
+    # caso Exemplo 15 (03/12/2026): com a prescrição do FGTS marcada, o PJe-Calc recusa liquidar se as ocorrências do
+    # FGTS começam depois do marco ("As ocorrências do FGTS iniciam em data posterior à prescrição do FGTS").
+    if C.get('prescricao_fgts') and C.get('marco_prescricional') and F.get('fgts', {}).get('inicio') \
+            and dt(F['fgts']['inicio']) > dt(C['marco_prescricional']):
+        erros.append(f"FGTS começa em {F['fgts']['inicio']}, depois do marco prescricional {C['marco_prescricional']}, "
+                     "com prescrição do FGTS marcada: o sistema recusa liquidar. Usar \"prescricao_fgts\": false")
     fim_proj = None
     if C.get('projetar_aviso') and C.get('aviso_dias'):
         fim_proj = dt(C['fim_projetado']) if C.get('fim_projetado') else dem + datetime.timedelta(days=C['aviso_dias'])
@@ -169,13 +177,16 @@ def gerar(modelo, ficha, proc_src):
     setf(root, 'dataCriacao', ms(hoje))
     setf(root, 'dataDeLiquidacao', ms(F.get('data_liquidacao') or hoje))
 
-    # 3. processo (partes e advogados) do cálculo criado pelo "Obter do PJe"
-    src = pjcio.load(proc_src)
-    i = list(root).index(root.find('processo'))
-    root.remove(root.find('processo'))
-    root.insert(i, copy.deepcopy(src.find('processo')))
-    if src.find('usuarioCriador') is not None:
-        setf(root, 'usuarioCriador', src.findtext('usuarioCriador'))
+    # 3. processo (partes e advogados): do conector (processo.json, v12) ou do PJC do "Obter do PJe"
+    if str(proc_src).lower().endswith('.json'):
+        processo_pje.montar(root, json.load(open(proc_src, encoding='utf-8')), ids)
+    else:
+        src = pjcio.load(proc_src)
+        i = list(root).index(root.find('processo'))
+        root.remove(root.find('processo'))
+        root.insert(i, copy.deepcopy(src.find('processo')))
+        if src.find('usuarioCriador') is not None:
+            setf(root, 'usuarioCriador', src.findtext('usuarioCriador'))
 
     # 4. históricos salariais
     hset = root.find('historicosSalariais/Set')

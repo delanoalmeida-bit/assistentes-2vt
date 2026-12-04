@@ -230,7 +230,7 @@
  "honorarios": [
   {
    "credor": "CREDOR",
-   "doc": "05664484322",
+   "doc": "12345678909",
    "aliquota": 15,
    "base": "BRUTO_MENOS_CONTRIBUICAO_SOCIAL",
    "devedor": "RECLAMADO"

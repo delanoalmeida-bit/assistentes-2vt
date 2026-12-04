@@ -1,13 +1,18 @@
 ---
 name: ficha-liquidacao-trabalhista
-description: "Lê o título executivo trabalhista (sentença, ED, acórdãos, trânsito) ou a minuta de sentença ainda não assinada, e monta a Ficha de Liquidação para o PJe-Calc 2.16 — v2: escopo do gerador-pjc v8."
+description: "Lê o título executivo trabalhista (sentença, ED, acórdãos, trânsito) ou a minuta de sentença ainda não assinada, e monta a Ficha de Liquidação para o PJe-Calc 2.16 — v3: entrega direta (autovalidação) e escopo do gerador-pjc v12."
 ---
 
-# Ficha de Liquidação Trabalhista (PJe-Calc 2.16) — v2
+# Ficha de Liquidação Trabalhista (PJe-Calc 2.16) — v3
 
 ## Objetivo
 
-Ler o título executivo (ou a minuta de sentença) e os documentos do processo e produzir a **Ficha de Liquidação**: os parâmetros que serão lançados no PJe-Calc, na ordem das telas do sistema, cada um com **fonte** e **status**. A ficha é a única entrada da etapa seguinte — o gerador de arquivo (skill `gerador-pjc`, preferencial) ou o lançamento pelo navegador (skill `lancamento-pjecalc`) — e só segue depois de validada pelo usuário.
+Ler o título executivo (ou a minuta de sentença) e os documentos do processo e produzir a **Ficha de Liquidação**: os parâmetros que serão lançados no PJe-Calc, na ordem das telas do sistema, cada um com **fonte** e **status**. A ficha é a única entrada da etapa seguinte — o gerador de arquivo (skill `gerador-pjc`, preferencial) ou o lançamento pelo navegador (skill `lancamento-pjecalc`).
+
+## Duas formas de validação
+
+- **Entrega direta (padrão no Projeto "Assistente Calculista")** — o Claude valida a ficha sozinho pela autoconferência do Passo 5, segue direto para o gerador e entrega .PJC + quadro da ficha + nota. Pendências não param o trabalho: viram **premissas** (ver regra 8) listadas na nota. A conferência humana passa a ser no relatório do PJe-Calc.
+- **Validação pelo usuário** — quando o usuário pedir ("analise antes", "quero discutir", modo consulta) ou fora do Projeto: a ficha só segue depois de validada (Passo 6).
 
 ## Dois modos
 
@@ -21,9 +26,9 @@ Ler o título executivo (ou a minuta de sentença) e os documentos do processo e
 
 Identificar o modo no início: se o usuário anexar minuta ou falar em "sentença líquida", "minuta" ou "antes de assinar", é o modo minuta. Na dúvida, perguntar.
 
-## Escopo da v2
+## Escopo
 
-O escopo acompanha o do `gerador-pjc` v8. Entram:
+O escopo acompanha o do `gerador-pjc` (v12.1). Entram:
 - **Rescisórias:** saldo de salário, aviso prévio indenizado, 13º, férias + 1/3 (vencidas, proporcionais, em dobro se deferidas), multas dos arts. 477 e 467, salários retidos.
 - **Horas extras e verbas do mesmo formato** com **quantidade mensal fixa** (média fixada no título, jornada fixa reconhecida): horas extras, adicional noturno, intervalo intrajornada/interjornada.
 - **Adicionais:** insalubridade sobre o salário mínimo; periculosidade sobre o salário-base; diferença salarial ou adicional percentual sobre histórico.
@@ -32,7 +37,7 @@ O escopo acompanha o do `gerador-pjc` v8. Entram:
 - **FGTS** 8% + 40%/20%, a pagar ou depositar, com depósitos a deduzir mês a mês.
 - **Acessórios:** contribuição social, IR, correção, juros, honorários (sucumbência e periciais), custas.
 
-**Fora do escopo do gerador** (listar na seção 11 e oferecer o lançamento pelo navegador ou cálculo manual): horas extras por cartão de ponto ou com quantidade variável mês a mês; insalubridade sobre base que não o salário mínimo; verbas de norma coletiva com fórmula própria; faltas a descontar; contribuição social sobre salários pagos; contrato fora de 01/2010 a 10/2026. Se o usuário pedir para incorporar alguma, extrair os parâmetros e registrar o limite como alerta.
+**Fora do escopo do gerador** (listar na seção 11; na entrega direta, gerar o .PJC com o que couber e entregar, depois da nota, o roteiro de telas — tela, campo, valor — para o usuário lançar o restante; na validação pelo usuário, oferecer o lançamento pelo navegador ou cálculo manual): horas extras por cartão de ponto ou com quantidade variável mês a mês; insalubridade sobre base que não o salário mínimo; verbas de norma coletiva com fórmula própria; faltas a descontar; contribuição social sobre salários pagos; contrato fora de 01/2010 a 10/2026. Se o usuário pedir para incorporar alguma, extrair os parâmetros e registrar o limite como alerta.
 
 ## Regras invioláveis
 
@@ -45,8 +50,9 @@ O escopo acompanha o do `gerador-pjc` v8. Entram:
 7. **Status de cada campo:**
    - **Título** (ou **Minuta**) — expresso na decisão.
    - **Documento** — extraído de CTPS, TRCT, contracheque, extrato do FGTS, cartão de ponto, comprovante, movimentação etc.
-   - **Pendente (Pn)** — omisso, ambíguo ou conflitante. Exige decisão humana.
-8. **Nunca preencher uma pendência por presunção.** Se duas peças divergem, registrar as duas e marcar pendência, salvo se a decisão fixou o dado.
+   - **Pendente (Pn)** — omisso, ambíguo ou conflitante. Exige decisão humana (validação pelo usuário).
+   - **Premissa (Pr)** — na entrega direta, o ponto que seria pendência, resolvido pela leitura adotada; sempre com a alternativa e, quando possível, o efeito estimado no valor.
+8. **Pendência por presunção.** Na validação pelo usuário, nunca preencher uma pendência por presunção: se duas peças divergem, registrar as duas e marcar pendência, salvo se a decisão fixou o dado. Na entrega direta, adotar a leitura mais fiel ao título e à jurisprudência consolidada, marcar **Premissa (Pr)** e levar a alternativa para a nota. Nos dois modos, **não inventar fato**: fato essencial que não está nos autos e não admite premissa razoável (ex.: admissão ou salário não informados em lugar nenhum) e peça essencial inacessível pelo conector são as únicas causas para parar e perguntar, com opções e recomendação.
 
 ## Passo 1 — Reunir as peças
 
@@ -54,7 +60,9 @@ O escopo acompanha o do `gerador-pjc` v8. Entram:
 **Modo minuta** — necessárias: a minuta (anexo); inicial; contestação; ata(s) de audiência e laudo pericial, se houver.
 **Úteis nos dois:** TRCT; CTPS/contrato; ficha de registro; contracheques de todo o período; extrato analítico do FGTS; cartões de ponto; comprovantes de pagamento.
 
-Com o conector do PJe disponível, usar os metadados do processo (datas de admissão/demissão informadas, ajuizamento, partes, advogados) e a busca/leitura de peças. Sem ele, pedir as peças ao usuário. No modo título, verificar na movimentação o que ocorreu após o trânsito (intimações, prazos, cumprimentos).
+Com o conector do PJe disponível, usar os metadados do processo (datas de admissão/demissão informadas, ajuizamento, partes, advogados) e a busca/leitura de peças. Dos mesmos dados (`processo_metadados` e `processo_partes`) sai o `processo.json` do gerador-pjc v12, que substitui o PJC criado com "Obter do PJe": não pedir esse arquivo ao usuário.
+
+**Sem o conector:** pedir ao usuário, de uma vez, as peças em PDF (as da lista acima) e o PJC de um cálculo criado no PJe-Calc com "Obter do PJe" (Dados do Processo salvos; Operações → Exportar), que o gerador aceita no lugar do `processo.json` e de onde saem número, partes e advogados. Datas de admissão, demissão e ajuizamento saem das peças. No modo título, verificar na movimentação o que ocorreu após o trânsito (intimações, prazos, cumprimentos).
 
 No modo minuta, a minuta é documento interno não assinado: usá-la só para a ficha, não citá-la como peça dos autos e não juntá-la a nada.
 
@@ -166,6 +174,15 @@ Campos sem informação geram pendência na seção 10. Nenhum campo em branco s
 - Modo minuta: data de liquidação definida ou pendente; natureza das parcelas (art. 832, § 3º) indicada na minuta ou pendente.
 
 ## Passo 6 — Entrega e validação
+
+### Entrega direta (padrão no Projeto)
+
+1. Passo 5 sem falhas → marcar a ficha "VALIDADA pelo Claude (entrega direta) em dd/mm/aaaa" e gerar o .PJC (skill `gerador-pjc`).
+2. Entregar, nesta ordem: o .PJC; o quadro curto da ficha (datas, remuneração, índices e juros, verbas deferidas); a nota, em itens curtos, só com o que exige ação ou decisão — premissas adotadas (Pr) que não estão expressas no título; o que o juiz pode decidir de outro modo (alternativa e efeito); o que o usuário deve fazer na tela antes de liquidar (ex.: custas de liquidação); pontos a conferir no relatório; dados de processo que o gerador não comporta (ex.: demais reclamados).
+3. No modo minuta, a nota traz também os ajustes de redação sugeridos para a minuta.
+4. Se o usuário decidir uma premissa de outro modo, atualizar a ficha, gerar de novo e entregar só o .PJC e o que mudou.
+
+### Validação pelo usuário (modo consulta)
 
 1. Entregar a ficha como documento editável, título "Ficha de Liquidação — [número do processo]" (no modo minuta, acrescentar "— minuta de sentença"), situação "Aguardando validação".
 2. Na resposta, listar só as pendências, numeradas, com a sugestão de cada uma (no modo minuta, com o ajuste de redação sugerido, quando houver).

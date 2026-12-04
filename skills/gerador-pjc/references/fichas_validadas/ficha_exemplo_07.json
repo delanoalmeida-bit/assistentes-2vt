@@ -275,7 +275,7 @@
  "honorarios": [
   {
    "credor": "CREDOR",
-   "doc": "03570805301",
+   "doc": "12345678909",
    "aliquota": 15,
    "base": "BRUTO",
    "devedor": "RECLAMADO",
@@ -284,7 +284,7 @@
   },
   {
    "credor": "CREDOR",
-   "doc": "84520728304",
+   "doc": "12345678909",
    "valor": 2000.0,
    "devedor": "RECLAMADO",
    "tipo": "PERICIAIS_ENGENHEIRO",

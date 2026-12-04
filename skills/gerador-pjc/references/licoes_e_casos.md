@@ -125,7 +125,7 @@ Consultar ao montar ficha com verba nova, ao investigar diferença no relatório
 - Demissão no ano da liquidação: o sistema grava os anos anteriores até 31/12 do ano anterior e o ano do recebimento até a demissão (128483). O gerador faz o mesmo desde a v8; antes, gravava a demissão como fim dos anos anteriores.
 
 
-**Transferência do SAPT1 (Exemplo 13-16.2004, 09/11/2026)**
+**Transferência do SAPT1 (Exemplo 13, 09/11/2026)**
 - Sentença líquida de 2005 refeita em 10 verbas INFORMADA em 11/2004 (época do cálculo homologado), multa cominatória de R$ 500,00 como multa ao reclamante e 6 levantamentos como deduções; ADC 58 desde a origem (IPCA-E + juros até o ajuizamento, SELIC até 29/08/2024, IPCA + taxa legal). Relatório conferido item a item: total devido pelo reclamado R$ 8.163,07 em 09/11/2026.
 - 1ª importação: terceiros zerados. O sistema lê `aliquotaTerceiros` de cada ocorrência de `inssSobreSalariosDevidos` (como `aliquotaEmpresa` e `aliquotaSAT`); gravar só `aliquotaTerceirosFixa` no cabeçalho não basta.
 - Custas INFORMADA: `valorConhecimentoDoReclamado` e `dataVencimentoConhecimentoDoReclamado` são lidos (R$ 60,00 em 03/02/2005 → R$ 183,35). Custas de liquidação marcadas na tela: 0,5% sobre bruto + débitos do reclamado.
@@ -133,9 +133,14 @@ Consultar ao montar ficha com verba nova, ao investigar diferença no relatório
 - Deduções com `juros_a_partir` = vencimento recebem a mesma SELIC/IPCA e a taxa legal da dívida (abatimento pelo método das parcelas corrigidas, não imputação nos juros do art. 354 do CC).
 - O PJe-Calc monta sozinho a tabela de férias a partir das datas do contrato (no Exemplo 13, um período "gozado"); sem efeito em verbas informadas, mas aparece no relatório: ajustar na tela se for juntar aos autos.
 
+**Rescisão indireta com contrato longo e FGTS com saques (Exemplo 15, 03/12/2026)**
+- Contrato desde 1986, saques do FGTS (cód. 05) durante o contrato: a base da multa de 40% sobre o já depositado é o "valor para fins rescisórios" do extrato da CEF (R$ 48.580,83). Lançada como verba INFORMADA de 40% desse valor na demissão, sem incidências; a multa calculada do sistema ficou só sobre o FGTS deferido (01/2023–05/2025 + rescisórias), sem dupla contagem.
+- FGTS a partir de 01/2023 (depósitos de 06/2020 a 12/2022 completos no extrato) com prescrição do FGTS marcada e marco em 16/06/2020: a importação passou, mas a liquidação recusou ("As ocorrências do FGTS iniciam em data posterior à prescrição do FGTS"). Resolvido desmarcando a prescrição do FGTS; o relatório passa a mostrar o período do FGTS desde a admissão, com ocorrências só a partir de 01/2023 (efeito só visual).
+- Texto padrão do relatório, item 3 dos critérios ("avos ... considerando a projeção do aviso"), aparece mesmo com avos informados (13º 5/12 e férias 11/12 fixados no título).
+
 ## Se for preciso refazer o modelo reduzido
 
-O modelo atual tem duas camadas: (1) `reduzir_modelo.py` aplicado ao cálculo 128401; (2) `ampliar_modelo.py` acrescentando os protótipos de horas extras, verba sobre histórico e reflexos tirados do cálculo 108996 (Exemplo 08-40.2024). Refazer as duas etapas, nessa ordem, e validar os sete casos.
+O modelo atual tem duas camadas: (1) `reduzir_modelo.py` aplicado ao cálculo 128401; (2) `ampliar_modelo.py` acrescentando os protótipos de horas extras, verba sobre histórico e reflexos tirados do cálculo 108996 (Exemplo 08). Refazer as duas etapas, nessa ordem, e validar os sete casos.
 
 
 Redução da primeira camada (`scripts/reduzir_modelo.py`; a segunda é `scripts/ampliar_modelo.py`):

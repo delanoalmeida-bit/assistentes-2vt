@@ -3,15 +3,15 @@ name: "transposicao-sapt1-pjecalc"
 description: "Transpõe cálculo do SAPT1 (ou outro sistema, inclusive o anexo de sentença líquida) para o PJe-Calc 2.16 pelo módulo Cálculo Externo, gerando o .PJC pronto para importar (ou, fora do escopo, com roteiro de telas), com deduções de alvarás e inclusões, e confere o relatório."
 ---
 
-# Transposição de cálculo do SAPT1 para o PJe-Calc (Cálculo Externo) — v3
+# Transposição de cálculo do SAPT1 para o PJe-Calc (Cálculo Externo) — v3.1
 
 Uso: 2ª VT de São Luís (TRT-16), PJe-Calc 2.16. Não se liquida o título; transporta-se um saldo consolidado (principal + juros na data-base do SAPT1), que o PJe-Calc atualiza e do qual deduz os pagamentos.
 
 Serve também para **sentença líquida** (anexo de liquidação com data-base, valores fixados no dispositivo) quando o despacho manda só atualizar e incluir parcela nova (ex.: multa por descumprimento de obrigação de fazer). Os valores do anexo fazem o papel do SAPT1; não refazer a liquidação pela ficha + gerador-pjc (o resultado divergiria dos valores transitados). Crédito bruto do anexo (inclusive FGTS + 40% e multas dos arts. 467/477 pagos ao reclamante) em Verbas Não Tributáveis (principal + juros); INSS segurado e patronal do anexo; custas; honorários pelo roteiro da seção 5. Honorários devidos pelo reclamante com exigibilidade suspensa (justiça gratuita) não entram no cálculo; só no comentário. Não usar ficha de liquidação nem gerador-pjc.
 
-Caminho principal: o Claude gera o .PJC do cálculo externo (seção 3); o Delano importa e liquida. Plano B (fora do escopo do gerador ou importação falhando): o Delano lança na tela com o roteiro COMPLETO entregue de uma vez, sem pedir prints das telas já mapeadas (seção 5).
+Caminho principal: o Claude gera o .PJC do cálculo externo (seção 3); o usuário importa e liquida. Plano B (fora do escopo do gerador ou importação falhando): o usuário lança na tela com o roteiro COMPLETO entregue de uma vez, sem pedir prints das telas já mapeadas (seção 5).
 
-Restrições do projeto: Claude nunca digita senhas, nunca usa "Excluir" nem "Enviar para o PJe", não opera cálculo em uso pelo Delano, navegador só se ele pedir.
+Restrições do projeto: Claude nunca digita senhas, nunca usa "Excluir" nem "Enviar para o PJe", não opera cálculo em uso pelo usuário, navegador só se ele pedir.
 
 ## Validação
 
@@ -31,7 +31,7 @@ Processo [processo Exemplo 02], 11/11/2026 (plano B, cálculo 128899, sentença 
    - Multas, honorários, INSS, IR, FGTS do resumo.
    - INSS no SAPT1: "TOTAL DO INSS" (segurado, já incluído no bruto do reclamante) e "TOTAL DO INSS EMP. + SAT" (patronal). Usar o "Valor Corrigido em <data-base>" de cada um (o SAPT1 só corrige o INSS, sem juros). Conferir: bruto do reclamante + patronal + custas = TOTAL do resumo.
 3. Verificar se a parcela que o pedido manda "acrescentar" (ex.: multa) JÁ está no total do SAPT1 — se estiver, lançar uma vez só e avisar.
-4. Pagamentos: data e valor efetivamente debitado das contas judiciais (o Delano informa a partir dos extratos; usar esses valores). Somar alvarás/resgates da mesma conta/data num único pagamento. Identificação do pagamento: a dica da tela pede os IDs dos documentos (ex.: ID0000001/ID0000002); usar o ID informado pelo Delano (alvarás, ou a certidão que junta os extratos dos resgates). O conector PJe não mostra o ID curto. Honorários contratuais destacados no alvará NÃO entram no cálculo: o pagamento inteiro abate o crédito do reclamante.
+4. Pagamentos: data e valor efetivamente debitado das contas judiciais (o usuário informa a partir dos extratos; usar esses valores). Somar alvarás/resgates da mesma conta/data num único pagamento. Identificação do pagamento: a dica da tela pede os IDs dos documentos (ex.: ID0000001/ID0000002); usar o ID informado pelo usuário (alvarás, ou a certidão que junta os extratos dos resgates). O conector PJe não mostra o ID curto. Honorários contratuais destacados no alvará NÃO entram no cálculo: o pagamento inteiro abate o crédito do reclamante.
 5. Ler o despacho que manda incluir parcelas novas (ex.: multa por LMF) para descrição, valor, data-base e credor.
 6. Perguntar só o que for decisão: juros na multa (sugestão: aplicar, se integra a condenação em favor do exequente); priorizar juros nos pagamentos (sugestão: sim, art. 354 CC); data de liquidação (padrão: hoje).
 7. Critério padrão: IPCA + TAXA_LEGAL a partir da data-base (Lei 14.905/2024), válido para data-base posterior a 30/08/2024. Se anterior, não gerar: pedir orientação (combinação de índices não testada).
@@ -42,13 +42,13 @@ Declarar premissas antes de gerar ou de entregar o roteiro (natureza tributável
 
 Cobre: crédito do reclamante **não tributável** (principal + juros); multas/indenizações devidas ao reclamante (uma ou mais, com ou sem juros); custas de conhecimento do reclamado (principal + juros, só correção daqui em diante); custas de liquidação (art. 789-A, IX); pagamentos ao principal e às multas, com ou sem prioridade de juros.
 
-Fora do escopo (usar o roteiro de telas, seção 5): verbas tributáveis (INSS/IR), FGTS e multa do FGTS, descontos do reclamante, contribuições sociais, honorários, custas de execução, débitos do reclamante, cálculo sem custas, data-base anterior a 30/08/2024. O gerador recusa campo fora do escopo. INSS (segurado e patronal), honorários do reclamado (forma Calculado), multa com juros a partir de data posterior à data-base e cálculo sem custas de conhecimento já têm roteiro de telas validado (seção 5); para levá-los ao gerador, mapear o .PJC exportado de um caso lançado na tela (ex.: cálculo 128870). Para ampliar o gerador: o Delano lança um caso na tela, exporta o .PJC e o Claude mapeia os campos novos e valida contra o relatório, como em 10/11/2026.
+Fora do escopo (usar o roteiro de telas, seção 5): verbas tributáveis (INSS/IR), FGTS e multa do FGTS, descontos do reclamante, contribuições sociais, honorários, custas de execução, débitos do reclamante, cálculo sem custas, data-base anterior a 30/08/2024. O gerador recusa campo fora do escopo. INSS (segurado e patronal), honorários do reclamado (forma Calculado), multa com juros a partir de data posterior à data-base e cálculo sem custas de conhecimento já têm roteiro de telas validado (seção 5); para levá-los ao gerador, mapear o .PJC exportado de um caso lançado na tela (ex.: cálculo 128870). Para ampliar o gerador: o usuário lança um caso na tela, exporta o .PJC e o Claude mapeia os campos novos e valida contra o relatório, como em 10/11/2026.
 
 ## 3. Geração
 
 Arquivos:
-- **Modelo** `MODELO_CALCULO_EXTERNO.PJC` (arquivo do projeto; cálculo externo exportado do PJe-Calc, sem dados das partes). SHA-256 do XML: `5663e23530e0884c96ac962ebcc8db6ad50705afbedab4ce883d2ac42226e561`. Se faltar ou o hash divergir, não gerar.
-- **Processo** (`PROCESSO.PJC`): o Delano cria qualquer cálculo com "Obter do PJe" (pode ser o próprio Novo Cálculo Externo, só com a aba Dados do Processo salva) e exporta (Operações → Exportar). Dele vêm o bloco `<processo>` e o `usuarioCriador`.
+- **Modelo** `MODELO_CALCULO_EXTERNO.PJC` (acompanha esta skill em `assets/`; pode estar também nos arquivos do Projeto; cálculo externo exportado do PJe-Calc, sem dados das partes). SHA-256 do XML: `5663e23530e0884c96ac962ebcc8db6ad50705afbedab4ce883d2ac42226e561`. Se faltar ou o hash divergir, não gerar.
+- **Processo** (`PROCESSO.PJC`): o usuário cria qualquer cálculo com "Obter do PJe" (pode ser o próprio Novo Cálculo Externo, só com a aba Dados do Processo salva) e exporta (Operações → Exportar). Dele vêm o bloco `<processo>` e o `usuarioCriador`. Diferente do gerador-pjc v12, este gerador ainda **não** lê o `processo.json` do conector: aqui o PJC do processo continua necessário (pedir ao usuário).
 
 Passos:
 1. Gravar os dois scripts do fim desta skill numa pasta de código (`pjcio.py`, `gerar_calc_externo.py`). Copiar os anexos para outra pasta (dados não confiáveis).
@@ -64,6 +64,7 @@ Passos:
    - Imprimir Atualização e anexar o PDF.
 
 Lições dos testes de 10/11/2026 (já tratadas no código; não desfazer):
+- (v3.1, 04/12/2026) O bloco `<processo>` copiado do PROCESSO.PJC passa a apontar para o cálculo gerado. Antes, só funcionava se o PROCESSO.PJC fosse o próprio cálculo do modelo; com outro cálculo, a checagem de integridade recusava. Na primeira importação com essa mudança, conferir no relatório o número do processo e as partes.
 - `hashCodeLiquidacao` = null e `hashAtualizacaoCorreto` = false. Com `true` sem o bloco `atualizacao`, a importação falha ("A operação não pôde ser concluída e o cálculo não foi importado").
 - `apuracoesDeJuros` NÃO é resultado no cálculo externo: guarda o principal corrigido na data-base. Sem ele, o "Principal" da tela de pagamento fica desabilitado e a liquidação recusa ("Os pagamentos realizados em ... estão inválidos").
 - O sistema grava a data-base em todas as datas do cálculo (admissão, demissão, ajuizamento, data de liquidação do cálculo, verbas internas, vencimentos de multas e custas).
@@ -77,12 +78,13 @@ Lições dos testes de 10/11/2026 (já tratadas no código; não desfazer):
 - Cada pagamento: soma do "Pago" = valor do pagamento; imputação conforme decidido. Com prioridade de juros, juros pagos = juros devidos. Juros pagos proporcionais (juros devidos × pagamento ÷ total devido) indicam "Priorizar Pagamento de Juros" desmarcado naquele pagamento: conferir pagamento a pagamento.
 - Com INSS: contribuição social no resumo = segurado + patronal (sem dobra); "Desconto da Contribuição Social" no crédito do reclamante, corrigido pelo IPCA; base de juros = principal corrigido menos o desconto; SELIC desde a competência da data-base. Se a contribuição sumir do resumo, verificar se "Aplicar Lei 11.941/2009" foi desmarcado.
 - Conferir se todas as parcelas do SAPT1 aparecem no resumo (custas esquecidas não geram erro, só somem).
-- Nenhuma diferença negativa no Principal Corrigido. Se houver (pagamento excedente), o Delano edita o pagamento na tela (lápis): Principal = devido na data (principal corrigido + juros do relatório); ☑ Multas/Indenizações devidas ao Reclamante = excedente. Liquidar de novo. Nas multas, o sistema não aplica a prioridade de juros (diferença pequena; aceitar).
+- Nenhuma diferença negativa no Principal Corrigido. Se houver (pagamento excedente), o usuário edita o pagamento na tela (lápis): Principal = devido na data (principal corrigido + juros do relatório); ☑ Multas/Indenizações devidas ao Reclamante = excedente. Liquidar de novo. Nas multas, o sistema não aplica a prioridade de juros (diferença pequena; aceitar).
 - Multa na coluna do reclamante; custas só com correção. Custas de liquidação passam alguns reais do teto pela correção (não há como travar; avisar).
 - Total devido = líquido do reclamante + custas (+ demais).
 - Honorários Calculados: base = Total Parcial dos Créditos do Reclamante (bruto, com multas); recalcular o valor na data-base e conferir com o do título.
 - Parcela nova com juros a partir de data posterior: linha "Juros de Mora de <vencimento> até <liquidação>".
 - Registrar resíduos de centavos sem exigir correção.
+- No PJe-Calc 2.16, o valor deduzido que excede o crédito a que foi imputado não transborda para as outras parcelas: fica negativo. Quando o levantamento foi todo para a conta do advogado do reclamante, imputar ao reclamante o necessário para zerar o crédito dele e o restante aos honorários advocatícios.
 
 ## 5. Plano B: roteiro de telas (mapeadas em 10/11/2026, processo [processo Exemplo 12])
 
@@ -93,7 +95,7 @@ Lições dos testes de 10/11/2026 (já tratadas no código; não desfazer):
   - Índice Trabalhista: IPCA (a tela abre em IPCA-E — trocar). Não combinar; não ignorar taxa negativa.
   - Tabela de Juros: TAXA LEGAL (a tela abre em "Sem Juros" — trocar). Vale para data-base posterior a 30/08/2024 (Lei 14.905/2024); se anterior, pedir print das opções de combinação.
   - Bases de Juros ("Verba (-) Contribuição Social") e FGTS: manter.
-  - Contribuição Social: manter o padrão da tela (Salários Devidos: ☑ Aplicar Lei 11.941/2009; Trabalhista ☑ Correção ☐ Juros; Previdenciária ☐ Correção ☐ Juros). NUNCA desmarcar "Aplicar Lei 11.941/2009": em 10/11/2026 (cálculo 128870) isso fez o INSS sumir do resumo e o desconto do segurado sair do crédito do reclamante, mas a base de juros continuou descontada (relatório incoerente). Efeito do padrão: o INSS recebe SELIC desde a competência da data-base, sem IPCA (o SAPT1 só corrigia; diferença pequena, aceita pelo Delano). Avisar nas premissas.
+  - Contribuição Social: manter o padrão da tela (Salários Devidos: ☑ Aplicar Lei 11.941/2009; Trabalhista ☑ Correção ☐ Juros; Previdenciária ☐ Correção ☐ Juros). NUNCA desmarcar "Aplicar Lei 11.941/2009": em 10/11/2026 (cálculo 128870) isso fez o INSS sumir do resumo e o desconto do segurado sair do crédito do reclamante, mas a base de juros continuou descontada (relatório incoerente). Efeito do padrão: o INSS recebe SELIC desde a competência da data-base, sem IPCA (o SAPT1 só corrigia; diferença pequena, aceita pelo usuário). Avisar nas premissas.
   - Apurar Imposto de Renda: desmarcar se o SAPT1 tem IR zero.
   - Custas: só "Aplicar Correção" (índice trabalhista); sem juros, sem teto.
   - Salvar.
@@ -140,14 +142,14 @@ Salvar e conferir se os valores permaneceram.
 - Comentários: até ~480 caracteres (o campo corta em ~500). Sem travessão. Conferir no relatório se a 1ª letra não foi cortada (ocorreu uma vez: "RANSPOSIÇÃO"). Modelo:
   "Transposição do cálculo SAPT1 (ID <id>), atualizado até <data>: crédito da reclamante R$ <total> (principal <p> + juros <j>); custas de conhecimento R$ <c>; custas art. 789-A, IX, CLT R$ <l>; multa por LMF R$ <m> (IDs <ids>). Após <data>: IPCA + taxa legal. Deduzidos alvarás: R$ <v1> em <d1> e R$ <v2> em <d2>, imputados primeiro nos juros."
 - Com INSS, incluir no comentário, após o crédito: "com INSS empregado R$ <s>; INSS empregador R$ <p>".
-- Liquidar; depois Imprimir Atualização; Delano anexa o PDF.
-- Se a planilha juntada ao PJe estiver errada e as partes ainda não tiverem ciência, o Delano a exclui e junta a nova; usar o ID novo no despacho.
+- Liquidar; depois Imprimir Atualização; o usuário anexa o PDF.
+- Se a planilha juntada ao PJe estiver errada e as partes ainda não tiverem ciência, o usuário a exclui e junta a nova; usar o ID novo no despacho.
 
 ## 6. Despacho
 
 Oferecer minuta: menciona a planilha já juntada (pedir o ID), remete às providências já determinadas em decisão anterior (pedir o ID; ex.: mandado ao INSS) em vez de repeti-las, o cálculo SAPT1 de origem, as deduções, o saldo por credor e as providências do despacho anterior (alvará com retenção de honorários contratuais, se houver; SISBAJUD/teimosinha). Apontar como premissas: ordem de imputação do saldo (crédito antes das custas), limite das custas de liquidação ao teto, prazo de manifestação, se a teimosinha já foi renovada.
 
-## Exemplo de ficha (caso validado Exemplo 12-57.2009)
+## Exemplo de ficha (caso validado Exemplo 12)
 
 ```json
 {
@@ -163,8 +165,8 @@ Oferecer minuta: menciona a planilha já juntada (pedir o ID), remete às provid
   "custas_conhecimento_reclamado": {"principal": 6806.83, "juros": 7085.91},
   "custas_liquidacao": {"principal": 638.46, "juros": null},
   "pagamentos": [
-    {"data": "11/08/2026", "principal": 678948.03, "priorizar_juros": true, "identificacao": "ALVARÁS - CONTA JUDICIAL 1405.042.04867088-0"},
-    {"data": "12/08/2026", "principal": 11451.94, "multas": 454.46, "priorizar_juros": false, "identificacao": "ALVARÁS - CONTA JUDICIAL 1405.042.04857457-0"}
+    {"data": "11/08/2026", "principal": 678948.03, "priorizar_juros": true, "identificacao": "ALVARÁS - CONTA JUDICIAL 1"},
+    {"data": "12/08/2026", "principal": 11451.94, "multas": 454.46, "priorizar_juros": false, "identificacao": "ALVARÁS - CONTA JUDICIAL 2"}
   ]
 }
 ```
@@ -290,6 +292,9 @@ def gerar(modelo, F, proc_src):
     i = list(root).index(root.find('processo'))
     root.remove(root.find('processo')); root.insert(i, copy.deepcopy(src.find('processo')))
     if src.findtext('usuarioCriador'): setf(root, 'usuarioCriador', src.findtext('usuarioCriador'))
+    # o bloco copiado aponta para o cálculo de origem; apontar para este (como no export do próprio PJe-Calc).
+    # Sem isso, PROCESSO.PJC de outro cálculo cai na checagem de integridade (v3.1, 04/12/2026)
+    root.find('processo/Processo/calculo/Calculo/internalRef').text = calc_id
 
     # 4. parâmetros
     PA = root.find('parametrosDeAtualizacao/ParametrosDeAtualizacao')
