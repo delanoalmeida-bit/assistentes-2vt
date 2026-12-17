@@ -39,7 +39,7 @@ Dígito final = último dígito do número sequencial (processos físicos até 2
 | 4, 5, 6 | Márcia Suely Corrêa Moraes Bacelar | 4 Marina; 5, 6 Lucira |
 | 7, 8, 9 | Sergei Becker | 7 Petrus; 8 Lucira; 9 Marina ou Petrus |
 
-Assistentes (casos com alegação de fato impeditivo): finais 0–4 Fábio Henrique; 5–9 Alexsandro.
+Assistentes de juiz (casos com alegação de fato impeditivo): finais 1–3 Fábio Henrique; 4–6 Calebe; 7–9 Izabela; 0 Alexsandro (despachos e decisões, desde 17/12/2026). A **sentença de extinção** do dígito 0 não fica com o Alexsandro: vai ao assistente do rodízio de sentenças de liquidação/execução (Calebe de 11/12/2026 a 10/04/2027; depois, perguntar a Delano).
 
 ## 4. Procedimento
 
